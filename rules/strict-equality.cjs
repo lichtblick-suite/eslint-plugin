@@ -25,7 +25,7 @@ module.exports = {
   defaultOptions: [],
 
   create(context) {
-    const sourceCode = context.getSourceCode();
+    const sourceCode = context.sourceCode;
 
     function isUndefinedLiteral(node) {
       return node.type === "Identifier" && node.name === "undefined";

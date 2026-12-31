@@ -1,11 +1,13 @@
+import { fixupConfigRules } from "@eslint/compat";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 
 import lichtblickPlugin from "../plugin.mjs";
 
-export default [
-  react.configs.flat["recommended"],
-  reactHooks.configs["recommended-latest"],
+/** @type {import("eslint").Linter.Config[]} */
+const config = [
+  ...fixupConfigRules(react.configs.flat["recommended"]),
+  reactHooks.configs.flat["recommended-latest"],
   {
     settings: {
       react: {
@@ -55,6 +57,8 @@ export default [
     },
   },
 ];
+
+export default config;
 // module.exports = {
 //   extends: ["plugin:react/recommended", "plugin:react-hooks/recommended"],
 //   settings: {

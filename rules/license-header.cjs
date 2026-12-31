@@ -53,7 +53,7 @@ module.exports = {
 
     return {
       Program: (node) => {
-        const sourceCode = context.getSourceCode();
+        const sourceCode = context.sourceCode;
         const fullText = sourceCode.getText();
 
         const match = fullText.match(HEADER_REGEX);
