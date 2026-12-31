@@ -11,14 +11,16 @@ import lichtblickPlugin from "../plugin.mjs";
 
 const fixedFilenames = fixupPluginRules(filenamesPlugin);
 const fixedEs = fixupPluginRules(es);
+const fixedImport = fixupPluginRules(importPlugin);
 
-export default [
+/** @type {import("eslint").Linter.Config[]} */
+const config = [
   js.configs.recommended,
   prettierPlugin,
   {
     plugins: {
       "@lichtblick": lichtblickPlugin,
-      import: importPlugin,
+      import: fixedImport,
       es: fixedEs,
       filenames: {
         ...fixedFilenames,
@@ -101,3 +103,5 @@ export default [
     },
   },
 ];
+
+export default config;

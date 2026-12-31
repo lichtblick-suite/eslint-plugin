@@ -105,8 +105,7 @@ module.exports = {
                 messageId: "rename",
                 data: { newName },
                 *fix(fixer) {
-                  const privateToken = context
-                    .getSourceCode()
+                  const privateToken = context.sourceCode
                     .getTokens(privateIdentifier.parent)
                     .find(
                       (token) =>

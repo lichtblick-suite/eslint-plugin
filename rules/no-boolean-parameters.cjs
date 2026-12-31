@@ -41,7 +41,7 @@ function getData(param) {
 }
 
 function getSuggestions(param, context) {
-  const sourceCode = context.getSourceCode();
+  const sourceCode = context.sourceCode;
   const suggestions = [];
 
   let pattern;

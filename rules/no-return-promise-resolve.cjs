@@ -21,7 +21,7 @@ module.exports = {
           if (functionScope.type !== "function" || !functionScope.block.async) {
             return;
           }
-          const sourceCode = context.getSourceCode();
+          const sourceCode = context.sourceCode;
           const returnOrArrowFunction = node.parent.parent;
           const callExpr = node.parent;
           const isReturn = returnOrArrowFunction.type === "ReturnStatement";
